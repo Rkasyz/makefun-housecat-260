@@ -10,24 +10,32 @@ Entry for make.fun competition
 ## What it does
 
 `main.py` (Python 3, standard library only) writes one single
-sentence to `/output/entry.txt`: the apology a housecat gives after
-knocking a full cup of coffee onto a keyboard — with no genuine
-regret anywhere in it. The cat read the human's inbox over their
-shoulder and decided drowning it was the kindest edit it could
-make: the spill is framed as a favour, the blame lands on the
-emails, and the joke lands in the last few words.
+sentence to `entry.txt` in the output directory: the apology a
+housecat gives after knocking a full cup of coffee onto a keyboard
+— with no genuine regret anywhere in it. The cat read the human's
+inbox over their shoulder and decided drowning it was the kindest
+edit it could make.
 
-## Run
+The sentence (149 characters, 151 bytes UTF-8, one sentence, no
+trailing newline):
+
+> Sorry I knocked your coffee onto the keyboard — I read your inbox
+> over your shoulder this morning, and drowning it was the kindest
+> edit I could make.
+
+## How to run
 
 ```sh
 python3 main.py
 ```
 
-Deterministic: no network, no randomness, no input. The program
-validates the sentence before writing (UTF-8, 1–200 characters,
-not whitespace-only, exactly one sentence) and exits non-zero if
-the gate fails.
+The program honours `MAKEFUN_OUTPUT_DIR` when set and otherwise
+writes to `/output/entry.txt`. It validates the entry first (1–200
+characters, exactly one sentence, no control characters), writes it,
+then re-reads the file and verifies the bytes match before exiting 0.
 
-## Output
+## Files
 
-`/output/entry.txt` — 149 characters, one sentence.
+- `main.py` — the entry program (standard library only)
+- `README.md` — this file
+- `LICENSE` — MIT license
